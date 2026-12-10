@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dhkxr6b4qhlpp"]
+
+[ext_resource type="Script" path="res://scripts/puzzle/query_gate.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/terminal.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="r_gate"]
+size = Vector2(36, 36)
+
+[node name="QueryGate" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+position = Vector2(0, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("r_gate")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -66.0
+offset_top = -70.0
+offset_right = 66.0
+offset_bottom = -34.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.65, 0.92, 1, 1)
+text = "QUERY"
+horizontal_alignment = 1

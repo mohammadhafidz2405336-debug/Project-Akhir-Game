@@ -1,0 +1,67 @@
+{
+ "id": "L5_EXAM",
+ "nama": "Ujian Query Nexus",
+ "judul": "Gerbang Minotaur - ujian akhir wilayah",
+ "potret": "res://assets/sprites/npc/oracle.png",
+ "xp": 200,
+ "story": [],
+ "materi": [],
+ "questions": [
+  {
+   "soal": "Perintah untuk mengambil kolom tertentu dari tabel adalah ...",
+   "opsi": [
+    "UPDATE",
+    "SELECT",
+    "DELETE",
+    "ALTER"
+   ],
+   "benar": 1,
+   "penjelasan": "SELECT mengambil data; UPDATE mengubah, DELETE menghapus, ALTER mengubah struktur."
+  },
+  {
+   "soal": "Klausa WHERE berfungsi untuk ...",
+   "opsi": [
+    "Mengurutkan hasil",
+    "Mengelompokkan baris",
+    "Menambah kolom baru",
+    "Menyaring baris sebelum dikelompokkan"
+   ],
+   "benar": 3,
+   "penjelasan": "WHERE menyaring baris sebelum GROUP BY dijalankan."
+  },
+  {
+   "soal": "COUNT(*) menghitung ...",
+   "opsi": [
+    "Jumlah baris hasil query",
+    "Jumlah kolom tabel",
+    "Nilai rata-rata kolom",
+    "Jumlah tabel di basis data"
+   ],
+   "benar": 0,
+   "penjelasan": "COUNT(*) menghitung banyaknya baris yang lolos penyaringan."
+  },
+  {
+   "soal": "GROUP BY dipakai untuk ...",
+   "opsi": [
+    "Menghapus tabel",
+    "Menggabungkan dua tabel",
+    "Mengelompokkan baris dengan nilai sama untuk agregasi",
+    "Mengubah nama kolom"
+   ],
+   "benar": 2,
+   "penjelasan": "GROUP BY mengelompokkan baris sehingga COUNT/SUM/AVG dihitung per kelompok."
+  },
+  {
+   "soal": "Menyaring hasil agregasi (mis. COUNT > 3) memakai ...",
+   "opsi": [
+    "WHERE",
+    "ORDER BY",
+    "LIMIT",
+    "HAVING"
+   ],
+   "benar": 3,
+   "penjelasan": "HAVING menyaring setelah agregasi; WHERE menyaring sebelum agregasi."
+  }
+ ],
+ "penutup": "Gerbang Minotaur terbuka. Ia menerjang dan menghantam tanah - jangan berhenti bergerak."
+}

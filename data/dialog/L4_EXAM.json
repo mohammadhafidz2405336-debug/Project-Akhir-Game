@@ -1,0 +1,67 @@
+{
+ "id": "L4_EXAM",
+ "nama": "Ujian Join Bazaar",
+ "judul": "Gerbang Demon Slime - ujian akhir wilayah",
+ "potret": "res://assets/sprites/npc/broker.png",
+ "xp": 200,
+ "story": [],
+ "materi": [],
+ "questions": [
+  {
+   "soal": "INNER JOIN menghasilkan baris ...",
+   "opsi": [
+    "Semua baris dari tabel kiri",
+    "Semua baris dari kedua tabel",
+    "Hanya baris yang punya pasangan di kedua tabel",
+    "Hanya baris yang tidak punya pasangan"
+   ],
+   "benar": 2,
+   "penjelasan": "INNER JOIN menyisakan irisan: baris yang cocok di kedua tabel."
+  },
+  {
+   "soal": "LEFT JOIN menghasilkan ...",
+   "opsi": [
+    "Semua baris tabel kiri, pasangannya diisi NULL bila tidak ada",
+    "Hanya baris tabel kanan",
+    "Hanya baris yang cocok",
+    "Hasil kali jumlah baris"
+   ],
+   "benar": 0,
+   "penjelasan": "LEFT JOIN mempertahankan seluruh tabel kiri, kolom kanan menjadi NULL bila tak ada pasangan."
+  },
+  {
+   "soal": "Dua tabel bisa digabung bila ...",
+   "opsi": [
+    "Namanya sama",
+    "Ada kolom penghubung yang nilainya sepadan",
+    "Jumlah barisnya sama",
+    "Keduanya punya kolom tanggal"
+   ],
+   "benar": 1,
+   "penjelasan": "Penggabungan butuh kolom relasi (biasanya foreign key - primary key)."
+  },
+  {
+   "soal": "CROSS JOIN pada tabel 3 baris dan 4 baris menghasilkan ...",
+   "opsi": [
+    "7 baris",
+    "4 baris",
+    "3 baris",
+    "12 baris"
+   ],
+   "benar": 3,
+   "penjelasan": "CROSS JOIN = perkalian kartesius: 3 x 4 = 12 baris."
+  },
+  {
+   "soal": "Ingin menampilkan semua pelanggan termasuk yang belum pernah memesan. Join yang tepat ...",
+   "opsi": [
+    "INNER JOIN",
+    "LEFT JOIN dari tabel pelanggan",
+    "RIGHT JOIN dari tabel pesanan",
+    "CROSS JOIN"
+   ],
+   "benar": 1,
+   "penjelasan": "LEFT JOIN dari sisi pelanggan menjaga pelanggan tanpa pesanan tetap muncul."
+  }
+ ],
+ "penutup": "Gerbang Demon Slime terbuka. Ia menyapu dan meludah lendir - jaga jarak, lalu serang saat ia diam."
+}

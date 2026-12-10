@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://c35marketuidscn0"]
+[gd_scene load_steps=4 format=3 uid="uid://c35marketuidscn0"]
 
 [ext_resource type="Script" path="res://scripts/ui/market_ui.gd" id="1_s"]
 [ext_resource type="Theme" path="res://assets/fonts/theme_pixel.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/shop_logo.png" id="3_logo"]
 
 [node name="MarketUI" type="CanvasLayer"]
 script = ExtResource("1_s")
@@ -14,34 +15,46 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.03, 0.04, 0.07, 0.94)
 
+[node name="Logo" type="TextureRect" parent="Panel"]
+offset_left = 26.0
+offset_top = 14.0
+offset_right = 122.0
+offset_bottom = 46.0
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 1
+texture = ExtResource("3_logo")
+
 [node name="Title" type="Label" parent="Panel"]
-offset_left = 40.0
-offset_top = 24.0
+offset_left = 130.0
+offset_top = 20.0
 offset_right = 920.0
-offset_bottom = 50.0
+offset_bottom = 44.0
 theme_override_font_sizes/font_size = 12
 text = "DATA MARKET // Broker Byte"
 horizontal_alignment = 1
 
-[node name="List" type="VBoxContainer" parent="Panel"]
-offset_left = 90.0
-offset_top = 62.0
-offset_right = 870.0
-offset_bottom = 430.0
-theme_override_constants/separation = 6
+[node name="Grid" type="GridContainer" parent="Panel"]
+offset_left = 24.0
+offset_top = 58.0
+offset_right = 936.0
+offset_bottom = 374.0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
 
 [node name="Feedback" type="Label" parent="Panel"]
-offset_left = 90.0
-offset_top = 436.0
-offset_right = 870.0
-offset_bottom = 462.0
+offset_left = 40.0
+offset_top = 380.0
+offset_right = 920.0
+offset_bottom = 404.0
 theme_override_font_sizes/font_size = 8
 text = ""
 horizontal_alignment = 1
 
 [node name="Close" type="Button" parent="Panel"]
 offset_left = 400.0
-offset_top = 470.0
+offset_top = 412.0
 offset_right = 560.0
-offset_bottom = 506.0
+offset_bottom = 448.0
 text = "TUTUP (Esc)"

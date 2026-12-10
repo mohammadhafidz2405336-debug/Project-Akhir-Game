@@ -1,7 +1,7 @@
 extends Area2D
 ## SkillPedestal - membuka skill sekali saat pemain menekan E (GDD 5.3).
 
-@export_enum("scan", "strike", "bridge") var skill := "scan"
+@export_enum("scan", "vision", "strike", "pulse", "bridge") var skill := "scan"
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var label: Label = $Label
@@ -38,6 +38,8 @@ func interact(player: Node) -> void:
 	label.visible = false
 	var texts := {
 		"scan": "Data Scan diperoleh! Tekan 1 untuk memindai objek di radius 96 px. Objek tersembunyi akan terlihat 8 detik.",
+		"vision": "Schema Vision diperoleh! Tahan 2 (4 Energy/detik) untuk melihat label skema dan memijakkan platform yang tersembunyi.",
+		"pulse": "Query Pulse diperoleh! Baca Query Gate (E), lalu tekan 4 untuk menjalankan SELECT: hanya baris yang lolos filter menjadi solid.",
 		"strike": "Unique Strike diperoleh! Tekan 3 untuk menerjang 80 px. Tembok kristal hanya pecah oleh kolom yang tepat.",
 		"bridge": "Relation Bridge diperoleh! Tekan 5 di FK Anchor, lalu 5 di PK Anchor. Jembatan bertahan 20 detik.",
 	}

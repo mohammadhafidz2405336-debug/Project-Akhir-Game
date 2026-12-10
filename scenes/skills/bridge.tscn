@@ -13,7 +13,6 @@ script = ExtResource("1_s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("r_bridge")
-position = Vector2(48, 0)
 
 [node name="Line2D" type="Line2D" parent="."]
 points = PackedVector2Array(0, 0, 96, 0)
@@ -22,8 +21,8 @@ default_color = Color(0.45, 0.95, 1, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
-modulate = Color(1, 1, 1, 0.25)
-position = Vector2(48, -18)
+modulate = Color(1, 1, 1, 0.0)
+position = Vector2(0, -18)
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 20.0

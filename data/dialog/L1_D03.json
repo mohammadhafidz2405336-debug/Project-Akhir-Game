@@ -1,0 +1,20 @@
+{
+ "id": "L1_D03",
+ "nama": "Arsiparis Rara",
+ "judul": "Celah pertama ditutup — rekap",
+ "potret": "res://assets/sprites/npc/archivist.png",
+ "xp": 80,
+ "story": [
+  "Kau menutup celah pertama. Schema Key di tanganmu bukan sekadar kunci, melainkan bukti bahwa datanya sudah utuh kembali.",
+  "Di Key Citadel nanti kau akan berhadapan dengan kunci yang menentukan baris mana yang sah. Di sanalah primary key berperan.",
+  "Sebelum pergi, jawab tiga pertanyaan ini agar kau tidak melupakan dasar yang baru saja kau pakai."
+ ],
+ "materi": [
+  {
+   "judul": "Rekap Record Ruins",
+   "isi": "Relasi = tabel; tuple = baris; atribut = kolom; domain = nilai sah; NULL = tidak diketahui. Empat istilah ini akan dipakai terus sampai Query Nexus."
+  }
+ ],
+ "questions": [],
+ "penutup": "Simpan catatan ini. Key Citadel menunggumu."
+}

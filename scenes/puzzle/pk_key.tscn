@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dapkkey0rdc"]
+
+[ext_resource type="Script" path="res://scripts/puzzle/pk_key.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/key_pk.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="r_key"]
+size = Vector2(20, 18)
+
+[node name="PKKey" type="Area2D" groups=["interactable"]]
+collision_layer = 6
+collision_mask = 2
+script = ExtResource("1_s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+position = Vector2(0, -9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("r_key")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+text = "Kunci"

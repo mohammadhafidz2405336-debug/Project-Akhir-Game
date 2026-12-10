@@ -1,0 +1,27 @@
+{
+  "id": "L2_D02",
+  "nama": "Juru Kunci Daru",
+  "judul": "PK Barrier II — perangkap NULL",
+  "potret": "res://assets/sprites/npc/locksmith.png",
+  "xp": 100,
+  "story": [
+    "Kristal kedua berbeda. Kali ini ada baris yang kolomnya kosong, dan justru itu jebakannya.",
+    "Lihat baik-baik: kolom yang isinya berulang tidak bisa menunjuk satu baris tertentu. Hanya kolom yang setiap barisnya berbeda yang layak jadi kunci."
+  ],
+  "materi": [
+    {
+      "judul": "NULL bukan nilai",
+      "isi": "NULL berarti 'tidak diketahui'. Ia tidak sama dengan nol dan tidak sama dengan teks kosong."
+    },
+    {
+      "judul": "Kenapa NULL merusak primary key",
+      "isi": "Dua baris boleh sama-sama NULL, jadi NULL tidak bisa dijamin unik. Karena itu primary key tidak boleh mengandung NULL."
+    },
+    {
+      "judul": "Kunci unik boleh berupa gabungan",
+      "isi": "Bila satu kolom tidak cukup, gabungkan dua kolom. Pasangan yang tidak pernah berulang tetap sah sebagai identitas baris."
+    }
+  ],
+  "questions": [],
+  "penutup": "Pilih kolom yang unik sekaligus tidak punya NULL. Di tabel Pegawai, KodePegawai memenuhi keduanya - kolom KodeMK tidak ada di tabel itu."
+}

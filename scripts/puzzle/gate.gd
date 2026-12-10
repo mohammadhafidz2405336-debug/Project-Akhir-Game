@@ -15,15 +15,30 @@ func _ready() -> void:
 	sprite.region_enabled = true
 	sprite.region_rect = Rect2(64, 0, 16, 16)
 	sprite.texture = load("res://assets/tilesets/%s.png" % _region())
+	sprite.position = Vector2(8, -24)
 	sprite.scale = Vector2(1, 3)
-	if not closes and puzzle_id != "" and GameState.solved_puzzles.has(puzzle_id):
+	if closes:
+		# gate arena: mulai terbuka, ditutup saat player masuk arena,
+		# dibuka lagi saat guardian tumbang (level_base)
+		_open()
+		return
+	if puzzle_id == "":
+		return
+	if GameState.solved_puzzles.has(puzzle_id):
+		_open()
+	else:
+		EventBus.puzzle_solved.connect(_on_puzzle_solved)
+
+func _on_puzzle_solved(id: String, _stars: int) -> void:
+	if id == puzzle_id:
 		_open()
 
 func _region() -> String:
 	match RoomManager.current_level:
 		"L2": return "l2"
-		"L3": return "l3"
-	return "l1"
+		"L4": return "l4"
+		"L5": return "l5"
+	return "l3" if RoomManager.current_level == "L3" else "l1"
 
 func _open() -> void:
 	shape_node.set_deferred("disabled", true)

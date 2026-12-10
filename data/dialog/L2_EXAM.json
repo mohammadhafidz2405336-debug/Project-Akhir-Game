@@ -1,0 +1,67 @@
+{
+ "id": "L2_EXAM",
+ "nama": "Ujian Key Citadel",
+ "judul": "Gerbang Golem Batu - ujian akhir wilayah",
+ "potret": "res://assets/sprites/npc/guard_soldier.png",
+ "xp": 200,
+ "story": [],
+ "materi": [],
+ "questions": [
+  {
+   "soal": "Primary key pada sebuah tabel berfungsi untuk ...",
+   "opsi": [
+    "Menghias tabel agar rapi",
+    "Menjamin setiap baris dapat dibedakan secara unik",
+    "Menyimpan gambar di dalam tabel",
+    "Menghapus baris duplikat otomatis"
+   ],
+   "benar": 1,
+   "penjelasan": "Primary key memberi identitas unik untuk setiap baris."
+  },
+  {
+   "soal": "Sebuah kolom layak menjadi primary key apabila ...",
+   "opsi": [
+    "Unik dan tidak pernah NULL",
+    "Boleh berisi NULL asal unik",
+    "Selalu berisi angka nol",
+    "Boleh duplikat asalkan pendek"
+   ],
+   "benar": 0,
+   "penjelasan": "Syarat primary key: unik (unique) dan tidak NULL (entity integrity)."
+  },
+  {
+   "soal": "Pada tabel Nilai(NIM, KodeMK, Nilai), primary key yang tepat adalah ...",
+   "opsi": [
+    "Nilai",
+    "NIM saja",
+    "KodeMK saja",
+    "Kombinasi NIM + KodeMK"
+   ],
+   "benar": 3,
+   "penjelasan": "NIM dan KodeMK masing-masing berulang, gabungannya unik: composite key."
+  },
+  {
+   "soal": "Kunci yang terdiri atas dua kolom atau lebih disebut ...",
+   "opsi": [
+    "Foreign key",
+    "Super key tunggal",
+    "Composite key",
+    "Candidate key tunggal"
+   ],
+   "benar": 2,
+   "penjelasan": "Composite key = primary key yang dibentuk dari beberapa kolom sekaligus."
+  },
+  {
+   "soal": "Mengapa NIM tidak bisa menjadi primary key pada tabel Nilai?",
+   "opsi": [
+    "Karena NIM berupa angka",
+    "Karena NIM tidak unik di tabel Nilai (muncul dua kali)",
+    "Karena NIM selalu NULL",
+    "Karena NIM bukan atribut"
+   ],
+   "benar": 1,
+   "penjelasan": "Satu mahasiswa punya banyak nilai, jadi NIM berulang di tabel Nilai."
+  }
+ ],
+ "penutup": "Gerbang Golem Batu terbuka. Bos menunggu di balik tembok composite key."
+}

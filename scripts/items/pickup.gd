@@ -26,9 +26,12 @@ func _ready() -> void:
 		queue_free()
 		return
 	sprite.texture = load(TEX.get(kind, TEX["fragment"]))
+	# dasar sprite = lantai, bukan titik tengah tekstur
+	var base := -0.5 * float(sprite.texture.get_height())
+	sprite.position.y = base
 	var t := create_tween().set_loops()
-	t.tween_property(sprite, "position:y", -3.0, 0.7).set_trans(Tween.TRANS_SINE)
-	t.tween_property(sprite, "position:y", 0.0, 0.7).set_trans(Tween.TRANS_SINE)
+	t.tween_property(sprite, "position:y", base - 3.0, 0.7).set_trans(Tween.TRANS_SINE)
+	t.tween_property(sprite, "position:y", base, 0.7).set_trans(Tween.TRANS_SINE)
 
 func _on_body_entered(body: Node2D) -> void:
 	if _taken or not body.is_in_group("player"):
@@ -48,6 +51,7 @@ func _apply() -> void:
 	match kind:
 		"fragment":
 			GameState.add_fragments(amount)
+			GameState.collect(collectible_id, kind)
 		"memory_crystal":
 			GameState.add_material("memory_crystal", amount)
 			GameState.collect(collectible_id, kind)
@@ -60,7 +64,7 @@ func _apply() -> void:
 		"schema_key":
 			GameState.add_schema_key(collectible_id if collectible_id != "" else "key")
 			GameState.collect(collectible_id, kind)
-			EventBus.message.emit("Schema Key diperoleh. Schema Gate terbuka.")
+			EventBus.message.emit("Schema Key diperoleh. Kalahkan bos, pintu keluar lalu terbuka.")
 		"ancient_record":
 			GameState.collect(collectible_id, kind)
 			GameState.add_ancient_record(collectible_id)

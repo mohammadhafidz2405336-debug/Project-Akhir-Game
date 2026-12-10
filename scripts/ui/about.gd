@@ -13,14 +13,13 @@ Project + Level Manager : Mohammad Hafidz Suhaiby
 Artist                  : Muhammad Naufal Zhafran
 Programmer              : Mohammad Ikhsan Ridho
 
-Dosen pengampu          : (isi nama dosen)
-Asisten                 : (isi nama asisten)
+Dosen pengampu          : Harits Ar Rosyid, S.T., M.T., Ph.D.
 
-Engine: Godot 4.7.2 stable (MIT License).
+Engine: Godot 4.3 stable (MIT License).
 Font  : Press Start 2P (SIL Open Font License 1.1), VT323 (OFL 1.1).
 Sprite, tile, UI, dan audio proyek ini dibuat sendiri lewat skrip
 Python (tools/artgen.py, tools/audio_gen.py) sehingga lisensinya milik tim.
-Rincian lengkap: ASSETS.md."""
+Rincian lisensi aset: dokumen GDD."""
 	back_btn.pressed.connect(func():
 		AudioManager.play_sfx("ui_click")
 		RoomManager.goto_menu())

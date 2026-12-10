@@ -1,0 +1,23 @@
+{
+  "id": "L4_G01",
+  "nama": "Penjaga Bazaar",
+  "judul": "Penjaga gerbang arena",
+  "potret": "res://assets/sprites/npc/guard_soldier.png",
+  "xp": 40,
+  "story": [
+    "Bazaar ini ramai, tapi di balik gerbangku hanya ada satu penjaga: Demon Slime.",
+    "Ia tidak menembak. Ia menyapu dengan lengannya dan meludah lendir dari dekat."
+  ],
+  "materi": [
+    {
+      "judul": "Join butuh kunci yang tipenya sama",
+      "isi": "Join hanya masuk akal bila kolom penghubung punya tipe yang sama di kedua tabel, misalnya NIM teks dengan NIM teks."
+    },
+    {
+      "judul": "Demon Slime menyapu dan meludah",
+      "isi": "Demon Slime menyapu dengan lengannya bila kau mendekat, dan meludah lendir dari jarak sedang. Lompati sapuannya, jangan berdiri diam."
+    }
+  ],
+  "questions": [],
+  "penutup": "Kalahkan dia, lalu pintu keluar terbuka."
+}

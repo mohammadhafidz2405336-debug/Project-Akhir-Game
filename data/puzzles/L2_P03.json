@@ -3,18 +3,44 @@
   "type": "pk_barrier",
   "difficulty": "hard",
   "table": "Nilai",
-  "columns": ["NIM", "KodeMK"],
+  "columns": [
+    "NIM",
+    "KodeMK",
+    "Nilai"
+  ],
   "composite": true,
   "rows": [
-    {"NIM": "2201001", "KodeMK": "MK01"},
-    {"NIM": "2201001", "KodeMK": "MK02"},
-    {"NIM": "2201002", "KodeMK": "MK01"},
-    {"NIM": "2201002", "KodeMK": "MK02"}
+    {
+      "NIM": "2201001",
+      "KodeMK": "MK01",
+      "Nilai": 80
+    },
+    {
+      "NIM": "2201001",
+      "KodeMK": "MK02",
+      "Nilai": 80
+    },
+    {
+      "NIM": "2201002",
+      "KodeMK": "MK01",
+      "Nilai": 90
+    },
+    {
+      "NIM": "2201002",
+      "KodeMK": "MK02",
+      "Nilai": 90
+    }
   ],
-  "valid_keys": [["NIM", "KodeMK"]],
+  "valid_keys": [
+    [
+      "NIM",
+      "KodeMK"
+    ]
+  ],
   "explanations": {
     "NIM": "NIM saja tidak unik: 2201001 muncul dua kali.",
     "KodeMK": "KodeMK saja tidak unik: MK01 muncul dua kali.",
-    "NIM+KodeMK": "Benar: kombinasi NIM + KodeMK unik, jadi composite key."
+    "NIM+KodeMK": "Benar: kombinasi NIM + KodeMK unik, jadi composite key.",
+    "Nilai": "Nilai saja tidak unik: 80 dan 90 masing-masing muncul dua kali."
   }
 }

@@ -1,0 +1,67 @@
+{
+ "id": "L1_EXAM",
+ "nama": "Ujian Record Ruins",
+ "judul": "Gerbang Duplicate Golem - ujian akhir wilayah",
+ "potret": "res://assets/sprites/npc/curator.png",
+ "xp": 200,
+ "story": [],
+ "materi": [],
+ "questions": [
+  {
+   "soal": "Satu baris pada tabel basis data disebut ...",
+   "opsi": [
+    "Tuple (record)",
+    "Atribut",
+    "Domain",
+    "Relasi"
+   ],
+   "benar": 0,
+   "penjelasan": "Baris = tuple = record. Kolom = atribut. Tabel = relasi."
+  },
+  {
+   "soal": "Himpunan seluruh nilai yang sah untuk sebuah kolom disebut ...",
+   "opsi": [
+    "Tuple",
+    "Kunci primer",
+    "Domain",
+    "Indeks"
+   ],
+   "benar": 2,
+   "penjelasan": "Domain membatasi nilai yang boleh masuk ke sebuah atribut."
+  },
+  {
+   "soal": "Pada tabel Mahasiswa(NIM, Nama, Prodi), yang termasuk atribut adalah ...",
+   "opsi": [
+    "2201001 dan Sari",
+    "NIM, Nama, dan Prodi",
+    "Hanya NIM",
+    "Jumlah baris tabel"
+   ],
+   "benar": 1,
+   "penjelasan": "Ketiganya kolom, jadi ketiganya atribut. 2201001 dan Sari adalah nilai."
+  },
+  {
+   "soal": "Nilai NULL pada kolom Nama berarti ...",
+   "opsi": [
+    "Nama berisi angka nol",
+    "Nama berisi teks kosong",
+    "Baris itu tidak punya kolom nama",
+    "Nama belum diketahui atau belum tercatat"
+   ],
+   "benar": 3,
+   "penjelasan": "NULL menandai ketidaktahuan, berbeda dari 0 maupun string kosong."
+  },
+  {
+   "soal": "Mengapa sebuah tabel disebut relasi?",
+   "opsi": [
+    "Karena tabel selalu punya dua kolom",
+    "Karena setiap tabel harus punya foreign key",
+    "Karena ia menghubungkan atribut-atribut menjadi satu kesatuan record",
+    "Karena tabel menyimpan gambar"
+   ],
+   "benar": 2,
+   "penjelasan": "Relasi = kumpulan atribut yang saling berhubungan membentuk record."
+  }
+ ],
+ "penutup": "Gerbang Duplicate Golem terbuka. Lanjutkan ke Duplicate Golem."
+}

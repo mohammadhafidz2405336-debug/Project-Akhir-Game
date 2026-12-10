@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b7keyhole0rdc"]
+
+[ext_resource type="Script" path="res://scripts/puzzle/pk_key_hole.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/key_hole.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="r_hole"]
+size = Vector2(24, 30)
+
+[node name="PKKeyHole" type="Area2D" groups=["interactable"]]
+collision_layer = 6
+collision_mask = 2
+script = ExtResource("1_s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+position = Vector2(0, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("r_hole")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -32.0
+offset_top = -34.0
+offset_right = 32.0
+offset_bottom = -22.0
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+text = "Lubang kunci"

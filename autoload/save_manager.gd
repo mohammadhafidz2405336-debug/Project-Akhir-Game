@@ -7,6 +7,11 @@ func has_save() -> bool:
 	return FileAccess.file_exists(PATH)
 
 func save_game() -> void:
+	# Jangan menulis save dari state yang belum pernah dimuat/dimulai: membuka
+	# "Pilih Level" dari menu tanpa Lanjutkan dulu akan menimpa progres lama
+	# dengan data kosong.
+	if not GameState.session_started:
+		return
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	if f == null:
 		push_warning("SaveManager: gagal menulis %s" % PATH)

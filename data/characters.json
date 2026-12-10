@@ -1,0 +1,98 @@
+[
+  {
+    "id": "g1",
+    "nama": "Vito \"Cache\" Moretti",
+    "peran": "Runner",
+    "speed": 132.0,
+    "damage": 2,
+    "hp": -1,
+    "deskripsi": "Lari paling cepat, tapi cuma 4 hati. Buat yang mainnya lincah dan nggak mau kena.",
+    "moves": [
+      {
+        "key": "J",
+        "nama": "Cache Bat",
+        "kind": "melee",
+        "bonus": 0,
+        "cd": 0.35,
+        "reach": 1.0,
+        "icon": "move_bat"
+      },
+      {
+        "key": "K",
+        "nama": "Cache Shot",
+        "kind": "shot",
+        "bonus": 0,
+        "cd": 0.55,
+        "speed": 340.0,
+        "icon": "move_shot"
+      }
+    ]
+  },
+  {
+    "id": "g2",
+    "nama": "Marco \"Index\" Bellini",
+    "peran": "Seimbang",
+    "speed": 110.0,
+    "damage": 2,
+    "hp": 0,
+    "deskripsi": "5 hati, kecepatan dan serangan standar. Pilihan aman kalau baru pertama main.",
+    "moves": [
+      {
+        "key": "J",
+        "nama": "Index Jab",
+        "kind": "melee",
+        "bonus": 0,
+        "cd": 0.28,
+        "reach": 0.9,
+        "icon": "move_fist"
+      },
+      {
+        "key": "J",
+        "nama": "Index Hook",
+        "kind": "melee",
+        "bonus": 1,
+        "cd": 0.3,
+        "reach": 1.05,
+        "icon": "move_fist"
+      },
+      {
+        "key": "J",
+        "nama": "Index Uppercut",
+        "kind": "melee",
+        "bonus": 2,
+        "cd": 0.45,
+        "reach": 1.2,
+        "icon": "move_fist"
+      }
+    ]
+  },
+  {
+    "id": "g3",
+    "nama": "Enzo \"Rollback\" Ricci",
+    "peran": "Bruiser",
+    "speed": 96.0,
+    "damage": 3,
+    "hp": 1,
+    "deskripsi": "Paling lambat, tapi 6 hati dan Data Slash-nya paling sakit. Buat ngalah-ngalahin bos.",
+    "moves": [
+      {
+        "key": "J",
+        "nama": "Rollback Cleave",
+        "kind": "melee",
+        "bonus": 1,
+        "cd": 0.45,
+        "reach": 1.15,
+        "icon": "move_cleave"
+      },
+      {
+        "key": "K",
+        "nama": "Rollback Shot",
+        "kind": "shot",
+        "bonus": 1,
+        "cd": 0.85,
+        "speed": 260.0,
+        "icon": "move_shot"
+      }
+    ]
+  }
+]

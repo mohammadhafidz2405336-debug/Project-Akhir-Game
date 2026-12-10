@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bqj7kgcrs1yll"]
+
+[ext_resource type="Script" path="res://scripts/skills/query_pulse.gd" id="1_s"]
+
+[sub_resource type="CircleShape2D" id="c_pulse"]
+radius = 260.0
+
+[node name="QueryPulse" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("c_pulse")

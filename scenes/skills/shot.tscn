@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cb0ljhqa350to"]
+
+[ext_resource type="Script" path="res://scripts/skills/shot.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/shot.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="r_shot"]
+size = Vector2(12, 6)
+
+[node name="Shot" type="Area2D" groups=["player_shot"]]
+collision_layer = 16
+collision_mask = 45
+script = ExtResource("1_s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("r_shot")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+texture_filter = 1

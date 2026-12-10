@@ -11,7 +11,7 @@ size = Vector2(10, 20)
 size = Vector2(14, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
-size = Vector2(18, 14)
+size = Vector2(46, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
 size = Vector2(28, 28)
@@ -61,7 +61,7 @@ collision_mask = 4
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackPivot/Hitbox"]
-position = Vector2(14, -10)
+position = Vector2(26, -10)
 shape = SubResource("RectangleShape2D_hit")
 
 [node name="InteractArea" type="Area2D" parent="."]

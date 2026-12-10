@@ -1,0 +1,32 @@
+{
+ "id": "L1_D01",
+ "nama": "Arsiparis Rara",
+ "judul": "Gerbang Reruntuhan — pengantar model relasional",
+ "potret": "res://assets/sprites/npc/archivist.png",
+ "xp": 90,
+ "story": [
+  "Kau akhirnya datang, Explorer. Aku Rara, Arsiparis terakhir Record Ruins.",
+  "Semalam Null Corruption menyapu Data Realm. Nilai di tabel kami berubah menjadi NULL dan relasi antartabel putus satu per satu.",
+  "Sebelum kau memukul batu atau melompati jurang, dengar dulu apa yang sebenarnya rusak. Tanpa ini, kau hanya akan menebak-nebak."
+ ],
+ "materi": [
+  {
+   "judul": "Relasi = tabel",
+   "isi": "Relasi adalah tabel dua dimensi. Kolomnya atribut, barisnya record. Tabel Mahasiswa(NIM, Nama, Prodi) adalah satu relasi dengan tiga atribut."
+  },
+  {
+   "judul": "Tuple = baris",
+   "isi": "Satu baris disebut tuple atau record. Tuple (2201001, Sari, Informatika) adalah satu mahasiswa utuh: setiap atribut terisi tepat satu nilai."
+  },
+  {
+   "judul": "Atribut dan domain",
+   "isi": "Atribut adalah kolom, domain adalah himpunan nilai yang sah untuk kolom itu. Domain NIM berisi angka identitas, domain Nama berisi nama orang. Nilai di luar domainnya adalah kesalahan, bukan sekadar salah tempat."
+  },
+  {
+   "judul": "NULL bukan nol",
+   "isi": "NULL berarti nilai tidak diketahui atau belum ada. Ia bukan angka 0 dan bukan teks kosong. Kolom Nama yang NULL berarti namanya belum tercatat, bukan bernama kosong."
+  }
+ ],
+ "questions": [],
+ "penutup": "Sekarang lanjut ke Scanner Chamber. Ambil Data Scan di pedestal, lalu uji pemahamanmu pada terminal tabel."
+}

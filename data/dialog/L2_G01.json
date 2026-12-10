@@ -1,0 +1,23 @@
+{
+  "id": "L2_G01",
+  "nama": "Sersan Kunci",
+  "judul": "Penjaga gerbang arena",
+  "potret": "res://assets/sprites/npc/guard_soldier.png",
+  "xp": 40,
+  "story": [
+    "Aku berjaga di gerbang arena. Sekali kamu masuk, gerbangnya menutup sendiri.",
+    "Bos arena tidak akan menyerah sebelum kalah. Kalau kamu mundur, kuncinya tetap terkunci."
+  ],
+  "materi": [
+    {
+      "judul": "Primary key menjaga baris tetap unik",
+      "isi": "Satu tabel hanya boleh punya satu primary key, dan nilainya tidak boleh kembar. Itu sebabnya NIM dipakai sebagai kunci, bukan nama."
+    },
+    {
+      "judul": "Arena terkunci sampai bos kalah",
+      "isi": "Pintu keluar level membaca status bos. Selama bos belum kalah, pintu tetap bertuliskan TERKUNCI."
+    }
+  ],
+  "questions": [],
+  "penutup": "Siapkan hati dan energimu. Bos pertama adalah Golem Batu: tubuhnya besar dan lambat, tapi ia menghantam tanah dan mengirim gelombang kejut - lompati."
+}

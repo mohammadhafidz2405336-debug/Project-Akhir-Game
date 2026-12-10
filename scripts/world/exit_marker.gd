@@ -8,16 +8,23 @@ extends Area2D
 @onready var sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:
+	add_to_group("exit_marker")
 	label.text = "KELUAR"
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
-	if GameState.schema_keys.is_empty():
-		EventBus.message.emit("Schema Gate terkunci: kalahkan Guardian untuk Schema Key.")
+	if not GameState.is_boss_down(RoomManager.current_level):
+		EventBus.message.emit("Pintu keluar terkunci: kalahkan bos level ini dulu.")
+		label.text = "TERKUNCI"
 		return
+	label.text = "KELUAR"
 	AudioManager.play_sfx("victory")
 	GameState.complete_level(RoomManager.current_level)
 	SaveManager.save_game()
-	RoomManager.goto_level_select()
+	# level terakhir -> layar menang; level lain -> layar "level selesai" + lanjut
+	if RoomManager.next_level(RoomManager.current_level) == "":
+		RoomManager.goto_end_session(true, "win")
+	else:
+		RoomManager.goto_end_session(true, "level")

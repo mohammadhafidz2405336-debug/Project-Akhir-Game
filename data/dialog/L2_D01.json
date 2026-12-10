@@ -1,0 +1,27 @@
+{
+ "id": "L2_D01",
+ "nama": "Juru Kunci Daru",
+ "judul": "Key Citadel — primary key",
+ "potret": "res://assets/sprites/npc/locksmith.png",
+ "xp": 100,
+ "story": [
+  "Selamat datang di Key Citadel. Setiap pintu di sini tidak dibuka kunci besi, tetapi oleh kunci data.",
+  "Dinding kristal di depanmu menanyakan satu hal: kolom mana yang benar-benar unik?"
+ ],
+ "materi": [
+  {
+   "judul": "Primary key = unik + tidak NULL",
+   "isi": "Kolom layak jadi primary key bila setiap barisnya berbeda dan tidak ada satu pun yang kosong. Unik saja tidak cukup bila ada NULL."
+  },
+  {
+   "judul": "Uji dengan data, bukan dengan nama",
+   "isi": "Lihat isi kolomnya. NIM 2201001 dan 2201002 berbeda → unik. KodeMK yang sama muncul dua kali → duplikat."
+  },
+  {
+   "judul": "Composite key",
+   "isi": "Bila tidak ada satu kolom pun yang unik, gabungkan dua kolom. Pasangan (NIM, KodeMK) unik walau masing-masing kolomnya berulang."
+  }
+ ],
+ "questions": [],
+ "penutup": "Ingat: pukul kristal kolom yang unik. Kalau salah, kristal memantul dan bintangmu berkurang."
+}

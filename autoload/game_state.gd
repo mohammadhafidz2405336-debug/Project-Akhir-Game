@@ -3,7 +3,12 @@ extends Node
 
 const XP_THRESHOLDS := [0, 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700]
 const RANKS := ["Novice", "Apprentice", "Analyst", "Architect", "Grandmaster"]
-const TOTAL_PUZZLES := 9
+# 8 puzzle + 3 dialog NPC L1 (L1_D01..D03) = 11 bintang yang mungkin.
+# 8 puzzle + 3 dialog NPC (tanda sudah belajar) + 1 ujian L1_EXAM = 12
+## Jumlah objek progres yang benar-benar ada di level: 4 terminal/barrier
+## (L1_P01, L2_P01, L2_P02, L3_P01) + 2 puzzle_zone (L4_JOIN, L5_QUERY)
+## + 5 ujian + 4 bos (L2..L5) = 15. Dialog NPC tidak dihitung (is_progress_id).
+const TOTAL_PUZZLES := 15
 
 var health_max := 5
 var health := 5
@@ -19,6 +24,7 @@ var schema_keys: Array = []
 var collected_ids: Dictionary = {}   # id -> true
 var solved_puzzles: Dictionary = {}  # id -> bintang terbaik (1..3)
 var levels_completed: Dictionary = {}  # "L1" -> true
+var boss_down: Dictionary = {}        # "L1" -> true (bos level itu sudah kalah)
 var difficulty := "standard"
 var run_time := 0.0
 var last_sync := {"level": "L1", "x": 0.0, "y": 0.0}
@@ -26,6 +32,17 @@ var health_tier := 0
 var energy_tier := 0
 var damage_tier := 0
 var hints_left := 0
+## Sesi baru dianggap aktif setelah Game Baru (reset_run) atau Lanjutkan
+## (from_dict). SaveManager menolak menulis save sebelum itu supaya membuka
+## "Pilih Level" tanpa memuat save tidak menimpa progres lama dengan state kosong.
+var session_started := false
+## Hadiah musuh/bos: id deterministik -> true. Sekali per level per musuh,
+## supaya fragment/XP tidak bisa difarm dengan mengulang level.
+var looted := {}
+const HEALTH_PER_TIER := 1   # +1 hati maksimum per tingkat Health Upgrade
+## Karakter yang dipilih di layar pilih karakter (lihat data/characters.json).
+var character := "g2"
+var _chars: Array = []
 
 ## ---------- reset / sesi ----------
 func reset_run() -> void:
@@ -43,12 +60,16 @@ func reset_run() -> void:
 	collected_ids = {}
 	solved_puzzles = {}
 	levels_completed = {}
+	boss_down = {}
 	run_time = 0.0
 	health_tier = 0
 	energy_tier = 0
 	damage_tier = 0
 	hints_left = 0
 	last_sync = {"level": "L1", "x": 0.0, "y": 0.0}
+	looted = {}
+	session_started = true
+	MarketManager.reset()
 	SkillManager.reset_skills()
 
 func difficulty_damage_mult() -> float:
@@ -62,6 +83,40 @@ func difficulty_regen_mult() -> float:
 		"guided": return 1.5
 		"challenge": return 0.75
 	return 1.0
+
+## ---------- karakter ----------
+func characters() -> Array:
+	if _chars.is_empty():
+		var f := FileAccess.open("res://data/characters.json", FileAccess.READ)
+		if f != null:
+			var v = JSON.parse_string(f.get_as_text())
+			if v is Array:
+				_chars = v
+	return _chars
+
+func character_data(id := "") -> Dictionary:
+	var want := id if id != "" else character
+	for c in characters():
+		if String(c.get("id", "")) == want:
+			return c
+	return {}
+
+## hp di data = selisih dari 5 hati dasar. Ditulis langsung (bukan add_health_max)
+## supaya memilih ulang karakter tidak menumpuk bonus hati.
+func set_character(id: String) -> void:
+	character = id
+	var c := character_data(id)
+	if c.is_empty():
+		return
+	# health_max = 5 dasar + hp karakter + upgrade hati dari Market. Dulu rumus ini
+	# hanya 5 + hp, sehingga upgrade hati yang dibeli hilang tiap ganti karakter
+	# (karakter dipilih ulang setiap masuk level).
+	var hp := clampi(5 + int(c.get("hp", 0)) + health_tier * HEALTH_PER_TIER, 1, 20)
+	if health_max != hp:
+		health_max = hp
+		EventBus.health_max_changed.emit(health_max)
+	health = health_max
+	EventBus.health_changed.emit(health, health)
 
 ## ---------- health / energy ----------
 func set_health(v: int) -> void:
@@ -135,6 +190,24 @@ func add_ancient_record(id: String) -> void:
 		ancient_records.append(id)
 		add_xp(25)
 
+## Hadiah musuh/bos hanya sekali per level per musuh (id dari level_base).
+func loot_once(id: String) -> bool:
+	if id == "":
+		return true
+	if looted.has(id):
+		return false
+	looted[id] = true
+	return true
+
+## Pakai 1 Puzzle Hint; false bila stok habis.
+func use_hint() -> bool:
+	if hints_left <= 0:
+		EventBus.message.emit("Hint habis. Beli Puzzle Hint di Market.")
+		return false
+	hints_left -= 1
+	EventBus.hint_changed.emit(hints_left)
+	return true
+
 func add_xp(v: int) -> void:
 	if v <= 0:
 		return
@@ -168,13 +241,27 @@ func solve_puzzle(id: String, stars: int, xp: int) -> void:
 	if first:
 		add_xp(xp)
 
+## Catatan dialog NPC memakai id "_D0x" / "_G0x": dibaca sekali, bukan progres.
+func is_progress_id(id: String) -> bool:
+	return not (id.contains("_D") or id.contains("_G"))
+
+## 5 soal: 5/5 = 3 bintang, 4/5 = 2 bintang (lulus >= 80%). 90% mustahil dicapai.
+func exam_stars(correct: int, total: int) -> int:
+	return 3 if correct >= total else 2
+
+func progress_count() -> int:
+	var n := 0
+	for k in solved_puzzles:
+		if is_progress_id(String(k)):
+			n += 1
+	return n
+
 func mastery_percent() -> int:
-	if solved_puzzles.is_empty():
-		return 0
 	var total := 0
 	for k in solved_puzzles:
-		total += int(solved_puzzles[k])
-	return int(round(100.0 * total / float(TOTAL_PUZZLES * 3)))
+		if is_progress_id(String(k)):
+			total += int(solved_puzzles[k])
+	return mini(100, int(round(100.0 * total / float(TOTAL_PUZZLES * 3))))
 
 func rank() -> String:
 	var m := mastery_percent()
@@ -206,12 +293,20 @@ func complete_level(level_id: String) -> void:
 	levels_completed[level_id] = true
 	EventBus.level_completed.emit(level_id)
 
+## Bos tiap level: penjaga (duplicate_golem / composite_warden) atau boss khusus
+## (Null Sovereign). Pintu keluar hanya terbuka setelah bos level ini tumbang.
+func mark_boss_down(level_id: String) -> void:
+	boss_down[level_id] = true
+
+func is_boss_down(level_id: String) -> bool:
+	return boss_down.has(level_id) and bool(boss_down[level_id])
+
 func is_level_unlocked(level_id: String) -> bool:
-	match level_id:
-		"L1": return true
-		"L2": return levels_completed.has("L1")
-		"L3": return levels_completed.has("L2")
-	return false
+	var order := ["L1", "L2", "L3", "L4", "L5"]
+	var i := order.find(level_id)
+	if i <= 0:
+		return i == 0
+	return levels_completed.has(order[i - 1])
 
 ## ---------- persistensi ----------
 func to_dict() -> Dictionary:
@@ -222,13 +317,25 @@ func to_dict() -> Dictionary:
 		"logic_cores": logic_cores, "ancient_records": ancient_records,
 		"schema_keys": schema_keys, "collected_ids": collected_ids,
 		"solved_puzzles": solved_puzzles, "levels_completed": levels_completed,
+		"boss_down": boss_down,
 		"difficulty": difficulty, "run_time": run_time, "last_sync": last_sync,
+		"character": character,
 		"health_tier": health_tier, "energy_tier": energy_tier,
 		"damage_tier": damage_tier, "hints_left": hints_left,
+		"looted": looted, "market": MarketManager.to_dict(),
+		"skills": SkillManager.unlocked.duplicate(),
 	}
 
 func from_dict(d: Dictionary) -> void:
+	# tier dipulihkan sebelum karakter: hp maksimum ikut karakter + upgrade hati
+	health_tier = int(d.get("health_tier", 0))
+	energy_tier = int(d.get("energy_tier", 0))
+	damage_tier = int(d.get("damage_tier", 0))
+	set_character(String(d.get("character", character)))
 	health_max = int(d.get("health_max", 5))
+	looted = d.get("looted", {})
+	MarketManager.from_dict(d.get("market", {}))
+	session_started = true
 	health = clampi(int(d.get("health", health_max)), 1, health_max)
 	energy_max = float(d.get("energy_max", 50.0))
 	energy = float(d.get("energy", energy_max))
@@ -242,13 +349,14 @@ func from_dict(d: Dictionary) -> void:
 	collected_ids = d.get("collected_ids", {})
 	solved_puzzles = d.get("solved_puzzles", {})
 	levels_completed = d.get("levels_completed", {})
+	boss_down = d.get("boss_down", {})
 	difficulty = String(d.get("difficulty", "standard"))
 	run_time = float(d.get("run_time", 0.0))
 	last_sync = d.get("last_sync", last_sync)
-	health_tier = int(d.get("health_tier", 0))
-	energy_tier = int(d.get("energy_tier", 0))
-	damage_tier = int(d.get("damage_tier", 0))
 	hints_left = int(d.get("hints_left", 0))
+	var skills: Dictionary = d.get("skills", {})
+	for k in SkillManager.unlocked:
+		SkillManager.unlocked[k] = bool(skills.get(k, false))
 
 func _process(delta: float) -> void:
 	if not get_tree().paused:

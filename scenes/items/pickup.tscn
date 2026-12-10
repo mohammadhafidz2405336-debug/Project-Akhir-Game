@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/items/fragment.png" id="2_tex"]
 
 [sub_resource type="CircleShape2D" id="c_pick"]
-radius = 7.0
+radius = 8.0
 
 [node name="Pickup" type="Area2D"]
 collision_layer = 0
@@ -15,4 +15,5 @@ script = ExtResource("1_s")
 texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
 shape = SubResource("c_pick")

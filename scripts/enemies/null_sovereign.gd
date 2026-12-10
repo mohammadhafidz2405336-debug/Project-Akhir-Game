@@ -5,6 +5,9 @@ extends CharacterBody2D
 signal defeated
 
 const HOVER_SPEED := 34.0
+# jeda antar-voli bola; dulu 2,5 s / 1,9 s terasa terlalu rapat
+const SHOOT_CD := 3.6
+const SHOOT_CD_FAST := 3.0
 const ORB := preload("res://scenes/enemies/null_orb.tscn")
 
 @export var max_hp := 40
@@ -14,11 +17,19 @@ var hp := 40
 var phase := 1
 var shield := true
 var _shield_timer := 0.0
-var _shoot_timer := 2.5
+## Replay: bos yang sudah pernah dikalahkan tidak menyalakan perisai lagi.
+var _shield_enabled := true
+var _shoot_timer := SHOOT_CD
 var _summon_timer := 6.0
 var _dir := 1
+var _flip_cd := 0.0
+var _blocked_t := 0.0
+var _base_y := 0.0
+var _placed := false
 var _dead := false
 var player: Node2D = null
+## Diam di titik spawn sampai pemain masuk arena (level_base memanggil activate).
+var dormant := true
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hp_bar: ProgressBar = $HpBar
@@ -33,20 +44,61 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	hp_bar.max_value = max_hp
 	hp_bar.value = hp
-	AudioManager.play_music("boss")
-	if GameState.solved_puzzles.has("L3_BOSS"):
+	hp_bar.visible = false
+	if GameState.solved_puzzles.has(RoomManager.current_level + "_BOSS"):
 		shield = false
+		_shield_enabled = false
+
+func activate() -> void:
+	if not dormant:
+		return
+	dormant = false
+	hp_bar.visible = true
 	EventBus.message.emit("NULL SOVEREIGN muncul! Perisai hanya pecah oleh relasi yang valid.")
 
+var _bar_shown := false
+
 func _physics_process(delta: float) -> void:
-	if _dead:
-		return
+	if _dead or dormant:
+		return   # menunggu pemain masuk arena (lihat enemy_base.dormant)
+	if not _bar_shown and player != null and is_instance_valid(player):
+		if absf(player.global_position.x - global_position.x) < 320.0:
+			_bar_shown = true
+			EventBus.boss_bar_shown.emit("Null Sovereign", hp, max_hp)
+	# level_base memberi posisi SETELAH _ready, jadi titik asal diambil di frame
+	# fisika pertama. Kalau diambil di _ready, origin = (0,0): bos melayang ke atas
+	# peta dan arah geraknya berbalik tiap frame.
+	if not _placed:
+		_placed = true
+		_base_y = global_position.y
+		origin = global_position
 	phase = 1 if hp > max_hp * 0.5 else 2
-	origin.y += sin(Time.get_ticks_msec() / 900.0) * 6.0 * delta
+	# mengambang tetap di ketinggian awal; dulu origin.y += ... membuat bos melayang
+	# makin tinggi/jauh tiap frame sampai keluar layar dan tak terjangkau serangan.
+	position.y = _base_y + sin(Time.get_ticks_msec() / 900.0) * 6.0
+	# Dulu bos berpatroli ±90 px di sekitar titik spawn lalu berbalik di sana:
+	# kalau spawn dekat tembok ia menempel di dinding dan jadi sasaran tembak
+	# jarak jauh. Sekarang ia mengejar posisi pemain (menjaga jarak ~140 px),
+	# dan bila benar-benar tertahan tembok ia berbalik dengan jeda 0,8 s agar
+	# tidak bergetar di tempat.
+	_flip_cd = maxf(_flip_cd - delta, 0.0)
+	var ingin := 0
+	if player != null and is_instance_valid(player):
+		var dxp: float = player.global_position.x - global_position.x
+		if absf(dxp) > 140.0:
+			ingin = 1 if dxp > 0.0 else -1
+	if ingin != 0 and _flip_cd <= 0.0:
+		_dir = ingin
 	velocity = Vector2(_dir * HOVER_SPEED, 0)
-	if absf(global_position.x - origin.x) > 90.0:
-		_dir *= -1
 	move_and_slide()
+	if absf(get_real_velocity().x) < 4.0:
+		_blocked_t += delta
+		if _blocked_t > 0.3 and _flip_cd <= 0.0:
+			_dir *= -1
+			_flip_cd = 0.8
+			_blocked_t = 0.0
+	else:
+		_blocked_t = 0.0
 
 	if shield:
 		_shield_timer -= delta
@@ -57,14 +109,15 @@ func _physics_process(delta: float) -> void:
 	else:
 		_shield_timer -= delta
 		shield_fx.visible = false
-		if _shield_timer <= 0.0:
+		if _shield_enabled and _shield_timer <= 0.0:
 			shield = true
 			EventBus.message.emit("Perisai Null Sovereign menyala lagi. Buat link baru!")
 
 	_shoot_timer -= delta
 	if _shoot_timer <= 0.0:
-		_shoot_timer = 2.5 if phase == 1 else 1.9
-		_shoot_fan(3 if phase == 1 else 5)
+		_shoot_timer = SHOOT_CD if phase == 1 else SHOOT_CD_FAST
+		# fase 2 tetap 3 bola: kipas 5 bola terlalu sulit dihindari di arena sempit
+		_shoot_fan(3)
 	if phase == 2:
 		_summon_timer -= delta
 		if _summon_timer <= 0.0:
@@ -107,6 +160,8 @@ func _summon() -> void:
 	EventBus.message.emit("Null Sovereign memunculkan Orphan Glitch!")
 
 func take_hit(amount: int, _dir: int = 1) -> void:
+	if dormant:
+		return   # belum masuk arena: kebal
 	if _dead:
 		return
 	if shield:
@@ -115,6 +170,8 @@ func take_hit(amount: int, _dir: int = 1) -> void:
 		return
 	hp -= amount
 	hp_bar.value = hp
+	if _bar_shown:
+		EventBus.boss_bar_value.emit(maxi(hp, 0), max_hp)
 	AudioManager.play_sfx("hurt")
 	sprite.modulate = Color(1, 0.5, 0.6)
 	var t := create_tween()
@@ -122,19 +179,29 @@ func take_hit(amount: int, _dir: int = 1) -> void:
 	if hp <= 0:
 		_die()
 
+func _grant_id() -> String:
+	var gid := String(get_meta("grant_id", ""))
+	return gid if gid != "" else "%s_b_null_sovereign" % RoomManager.current_level
+
 func _die() -> void:
 	_dead = true
-	GameState.add_xp(300)
-	GameState.solve_puzzle("L3_BOSS", 3, 0)
-	GameState.complete_level("L3")
+	if _bar_shown:
+		EventBus.boss_bar_hidden.emit()
+	# XP hanya sekali per level (replay tidak bisa memfarm bos)
+	if GameState.loot_once(_grant_id()):
+		GameState.add_xp(300)
+	var lvl := RoomManager.current_level
+	GameState.solve_puzzle(lvl + "_BOSS", 3, 0)
+	# level selesai dihitung di pintu keluar, sama seperti level lain
+	defeated.emit("null_sovereign")
 	EventBus.boss_defeated.emit("null_sovereign")
 	AudioManager.play_sfx("victory")
 	EventBus.message.emit("NULL SOVEREIGN hancur. Schema pulih!")
 	var t := create_tween()
 	t.tween_property(sprite, "modulate", Color(2, 2, 2, 0), 1.0)
 	await t.finished
+	visible = false
 	SaveManager.save_game()
-	RoomManager.goto_end_session(true)
 
 func hit_damage() -> int:
 	return damage

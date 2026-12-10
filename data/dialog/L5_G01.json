@@ -1,0 +1,23 @@
+{
+  "id": "L5_G01",
+  "nama": "Ork Kurator",
+  "judul": "Penjaga gerbang arena",
+  "potret": "res://assets/sprites/npc/guard_orc.png",
+  "xp": 40,
+  "story": [
+    "Aku bukan penjaga biasa. Aku yang menyimpan query terakhir di Nexus ini.",
+    "Bos terakhir paling cepat. Kalau kamu lambat, dia yang lebih dulu memukul."
+  ],
+  "materi": [
+    {
+      "judul": "Query menyaring, bukan mengubah",
+      "isi": "SELECT dengan WHERE hanya memilih baris yang lolos syarat. Data aslinya tidak berubah."
+    },
+    {
+      "judul": "Minotaur menerjang lalu menghantam tanah",
+      "isi": "Minotaur berlari cepat lalu menerjang, dan menghantam tanah setelah berhenti. Lompati gelombang kejutnya; HP-nya lebih besar dari Golem Batu."
+    }
+  ],
+  "questions": [],
+  "penutup": "Kalahkan Minotaur, lalu pintu keluar terakhir terbuka."
+}

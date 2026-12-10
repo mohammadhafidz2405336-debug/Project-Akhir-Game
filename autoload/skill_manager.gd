@@ -3,11 +3,13 @@ extends Node
 
 const DEFS := {
 	"scan": {"nama": "Data Scan", "key": "1", "cost": 10.0, "cd": 1.0},
+	"vision": {"nama": "Schema Vision", "key": "2", "cost": 0.0, "cd": 0.0, "drain": 4.0},
 	"strike": {"nama": "Unique Strike", "key": "3", "cost": 20.0, "cd": 2.0},
-	"bridge": {"nama": "Relation Bridge", "key": "5", "cost": 25.0, "cd": 0.5},
+	"pulse": {"nama": "Query Pulse", "key": "4", "cost": 15.0, "cd": 1.0},
+	"bridge": {"nama": "Relation Bridge", "key": "5", "cost": 10.0, "cd": 0.5},
 }
 
-var unlocked := {"scan": false, "strike": false, "bridge": false}
+var unlocked := {"scan": false, "vision": false, "strike": false, "pulse": false, "bridge": false}
 var _cd := {}
 
 func reset_skills() -> void:

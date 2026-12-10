@@ -1,0 +1,67 @@
+{
+ "id": "L3_EXAM",
+ "nama": "Ujian Foreign Spire",
+ "judul": "Gerbang Null Sovereign - ujian akhir wilayah",
+ "potret": "res://assets/sprites/npc/envoy.png",
+ "xp": 200,
+ "story": [],
+ "materi": [],
+ "questions": [
+  {
+   "soal": "Foreign key adalah ...",
+   "opsi": [
+    "Kolom yang menjadi kunci utama tabel itu sendiri",
+    "Kolom yang menunjuk primary key tabel lain",
+    "Kolom yang tidak boleh NULL",
+    "Kolom yang berisi rumus"
+   ],
+   "benar": 1,
+   "penjelasan": "Foreign key merujuk primary key tabel lain sehingga dua tabel terhubung."
+  },
+  {
+   "soal": "Integritas referensial berarti ...",
+   "opsi": [
+    "Semua kolom harus unik",
+    "Semua baris harus berurutan",
+    "Foreign key boleh berisi nilai apa saja",
+    "Nilai foreign key harus ada di tabel induk atau NULL"
+   ],
+   "benar": 3,
+   "penjelasan": "Nilai foreign key harus menunjuk baris yang benar-benar ada di tabel induk."
+  },
+  {
+   "soal": "Tabel Pesanan punya kolom id_pelanggan yang menunjuk Pelanggan.id. Kolom itu berperan sebagai ...",
+   "opsi": [
+    "Foreign key",
+    "Primary key tabel Pesanan",
+    "Domain",
+    "Indeks otomatis"
+   ],
+   "benar": 0,
+   "penjelasan": "Kolom penghubung ke tabel induk adalah foreign key."
+  },
+  {
+   "soal": "Menghapus baris pelanggan yang masih dirujuk oleh pesanan akan ...",
+   "opsi": [
+    "Selalu berhasil tanpa efek",
+    "Otomatis menghapus semua tabel",
+    "Ditolak bila integritas referensial dijaga",
+    "Mengubah tipe data kolom"
+   ],
+   "benar": 2,
+   "penjelasan": "Basis data menolak (atau membatasi) penghapusan induk yang masih dirujuk anak."
+  },
+  {
+   "soal": "Contoh relasi satu-ke-banyak adalah ...",
+   "opsi": [
+    "Satu pelanggan punya banyak pesanan",
+    "Satu pesanan punya banyak pelanggan",
+    "Setiap pelanggan hanya boleh satu pesanan",
+    "Pesanan tanpa pelanggan"
+   ],
+   "benar": 0,
+   "penjelasan": "Satu baris induk (pelanggan) berpasangan dengan banyak baris anak (pesanan)."
+  }
+ ],
+ "penutup": "Gerbang Null Sovereign terbuka. Siapkan perisai untuk fase keduanya."
+}

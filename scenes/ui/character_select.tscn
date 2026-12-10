@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/character_select.gd" id="1_s"]
+[ext_resource type="Theme" path="res://assets/fonts/theme_pixel.tres" id="2_theme"]
+
+[node name="CharacterSelect" type="Control"]
+script = ExtResource("1_s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_theme")
+
+[node name="Bg" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.07, 0.12, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+
+[node name="Col" type="VBoxContainer" parent="Center"]
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Judul" type="Label" parent="Center/Col"]
+theme_override_font_sizes/font_size = 16
+text = "PILIH KARAKTER"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Center/Col"]
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Info" type="Label" parent="Center/Col"]
+theme_override_font_sizes/font_size = 8
+text = "Klik kartu untuk memilih."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="."]
+offset_left = 24.0
+offset_top = 490.0
+offset_right = 200.0
+offset_bottom = 524.0
+text = "< KEMBALI"
